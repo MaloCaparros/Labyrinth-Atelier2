@@ -8,7 +8,7 @@ namespace LabyrinthTest.Explore;
 public class ExplorerTest
 {
     /// <summary>
-    /// Fake random generator returning the given values in order (0 = turn left, 1 = turn right, 2 = walk).
+    /// Fake random generator returning the given values in order (0 = walk if possible, 1 = turn left, otherwise turn right).
     /// </summary>
     private class FakeRandom(params int[] values) : Random
     {
@@ -92,7 +92,7 @@ public class ExplorerTest
                 |x|
                 +-+
                 """);
-        var test = NewExplorer(crawler, 2, 2);
+        var test = NewExplorer(crawler, 0, 0);
 
         var found = test.GetOut(10);
 
@@ -118,7 +118,7 @@ public class ExplorerTest
                  x |
                 +--+
                 """);
-        var test = NewExplorer(crawler, 0, 2);
+        var test = NewExplorer(crawler, 1, 0);
 
         var found = test.GetOut(10);
 
@@ -140,7 +140,7 @@ public class ExplorerTest
                 | x|
                 +--+
                 """);
-        var test = NewExplorer(crawler, 2);
+        var test = NewExplorer(crawler, 0);
 
         var found = test.GetOut(1);
 
@@ -149,9 +149,9 @@ public class ExplorerTest
         Assert.That(found, Is.False);
         Assert.That(crawler.X, Is.EqualTo(2));
         Assert.That(crawler.Y, Is.EqualTo(1));
-        Assert.That(crawler.Direction, Is.EqualTo(Direction.West));
+        Assert.That(crawler.Direction, Is.EqualTo(Direction.East));
         Assert.That(_positions, Is.Empty);
-        Assert.That(_directions, Is.EqualTo(new[] { (2, 1, Direction.West) }));
+        Assert.That(_directions, Is.EqualTo(new[] { (2, 1, Direction.East) }));
     }
 
     [Test]
@@ -162,7 +162,7 @@ public class ExplorerTest
                 | x|
                 +--+
                 """);
-        var test = NewExplorer(crawler, 1, 1, 1, 1, 1);
+        var test = NewExplorer(crawler, 2, 2, 2, 2, 2);
 
         var found = test.GetOut(3);
 

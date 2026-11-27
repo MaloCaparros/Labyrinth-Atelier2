@@ -15,23 +15,20 @@ public class Explorer(ICrawler crawler, Random? random = null)
     {
         for (var i = 0; i < n && crawler.FacingTile is not Outside; i++)
         {
-            // 0: turn left, 1: turn right, 2 to 9: walk (or turn left if even, right if odd, when blocked)
-            var move = _random.Next(10);
-
-            if (move >= 2 && crawler.FacingTile.IsTraversable)
+            switch (_random.Next(3))
             {
-                crawler.Walk();
-                Raise(PositionChanged);
-            }
-            else if (move % 2 == 0)
-            {
-                crawler.Direction.TurnLeft();
-                Raise(DirectionChanged);
-            }
-            else
-            {
-                crawler.Direction.TurnRight();
-                Raise(DirectionChanged);
+                case 0 when crawler.FacingTile.IsTraversable:
+                    crawler.Walk();
+                    Raise(PositionChanged);
+                    break;
+                case 1:
+                    crawler.Direction.TurnLeft();
+                    Raise(DirectionChanged);
+                    break;
+                default:
+                    crawler.Direction.TurnRight();
+                    Raise(DirectionChanged);
+                    break;
             }
         }
         return crawler.FacingTile is Outside;

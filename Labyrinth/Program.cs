@@ -6,10 +6,10 @@ var labyrinth = new Labyrinth.Labyrinth(new AsciiParser("""
     +--+--------+
     |  /        |
     |  +--+--+  |
-    |     |k    |
+    |     |     |
     +--+  |  +--+
        |k  x    |
-    +  +-------/|
+    +  +------- |
     |           |
     +-----------+
     """));
