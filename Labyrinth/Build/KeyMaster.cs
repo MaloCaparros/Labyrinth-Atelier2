@@ -14,7 +14,7 @@ namespace Labyrinth.Build
         /// <exception cref="InvalidOperationException">Some keys are missing or are not placed.</exception>
         public void Dispose()
         {
-            if (unplacedKeys.HasItem || emptyKeyRooms.Count > 0)
+            if (unplacedKeys.HasItems || emptyKeyRooms.Count > 0)
             {
                 throw new InvalidOperationException("Unmatched key/door creation");
             }
@@ -50,7 +50,7 @@ namespace Labyrinth.Build
 
         private void PlaceKey()
         {
-            if (unplacedKeys.HasItem && emptyKeyRooms.Count > 0)
+            if (unplacedKeys.HasItems && emptyKeyRooms.Count > 0)
             {
                 emptyKeyRooms.Pop().Pass().MoveItemFrom(unplacedKeys);
             }

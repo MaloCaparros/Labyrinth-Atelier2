@@ -148,7 +148,7 @@ public class LabyrinthCrawlerTest
 
         using var all = Assert.EnterMultipleScope();
 
-        Assert.That(inventory.HasItem, Is.False);
+        Assert.That(inventory.HasItems, Is.False);
         Assert.That(test.X, Is.EqualTo(1));
         Assert.That(test.Y, Is.EqualTo(1));
         Assert.That(test.FacingTile, Is.TypeOf<Wall>());
@@ -170,7 +170,7 @@ public class LabyrinthCrawlerTest
 
         using var all = Assert.EnterMultipleScope();
 
-        Assert.That(inventory.HasItem, Is.False);
+        Assert.That(inventory.HasItems, Is.False);
         Assert.That(test.X, Is.EqualTo(2));
         Assert.That(test.Y, Is.EqualTo(2));
         Assert.That(test.Direction, Is.EqualTo(Direction.East));
@@ -209,8 +209,8 @@ public class LabyrinthCrawlerTest
 
         using var all = Assert.EnterMultipleScope();
 
-        Assert.That(inventory.HasItem, Is.True);
-        Assert.That(inventory.ItemType, Is.EqualTo(typeof(Key)));
+        Assert.That(inventory.HasItems, Is.True);
+        Assert.That(inventory.ItemTypes.First(), Is.EqualTo(typeof(Key)));
         Assert.That(test.X, Is.EqualTo(1));
         Assert.That(test.Y, Is.EqualTo(1));
     }
@@ -236,7 +236,7 @@ public class LabyrinthCrawlerTest
 
         Assert.That(door.Open(inventory), Is.False);
         Assert.That(door.IsLocked, Is.True);
-        Assert.That(inventory.HasItem, Is.True);
+        Assert.That(inventory.HasItems, Is.True);
         Assert.Throws<InvalidOperationException>(() => test.Walk());
         Assert.That(test.X, Is.EqualTo(1));
         Assert.That(test.Y, Is.EqualTo(2));
