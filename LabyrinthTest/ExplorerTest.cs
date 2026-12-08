@@ -1,6 +1,8 @@
-using Labyrinth.Build;
+﻿using Labyrinth.Build;
 using Labyrinth.Crawl;
 using Labyrinth.Explore;
+using Labyrinth.Items;
+using Labyrinth.Tiles;
 
 namespace LabyrinthTest.Explore;
 
@@ -178,4 +180,78 @@ public class ExplorerTest
             (2, 1, Direction.West)
         }));
     }
+
+    #region Items and doors
+    [Test]
+    public void GetOutCollectsTheItemsOfTheRoomsWalkedThrough()
+    {
+        var crawler = NewCrawlerFor("""
+                +---+
+                |k /|
+                |x  |
+                +---+
+                """);
+        var test = NewExplorer(crawler, 0);
+
+        test.GetOut(1);
+
+        using var all = Assert.EnterMultipleScope();
+
+        Assert.That(crawler.X, Is.EqualTo(1));
+        Assert.That(crawler.Y, Is.EqualTo(1));
+        Assert.That(test.Bag.Count(), Is.EqualTo(1));
+        Assert.That(test.Bag.First(), Is.TypeOf<Key>());
+    }
+
+    [Test]
+    public void GetOutCannotPassALockedDoorWithoutKey()
+    {
+        var crawler = NewCrawlerFor("""
+                +/+
+                |x|
+                |k|
+                +-+
+                """);
+        var test = NewExplorer(crawler, 0, 1);
+
+        var found = test.GetOut(2);
+
+        using var all = Assert.EnterMultipleScope();
+
+        Assert.That(found, Is.False);
+        Assert.That(((Door)crawler.FacingTile).IsLocked, Is.True);
+        Assert.That(crawler.X, Is.EqualTo(1));
+        Assert.That(crawler.Y, Is.EqualTo(1));
+        Assert.That(test.Bag, Is.Empty);
+        Assert.That(_positions, Is.Empty);
+        Assert.That(_directions, Is.EqualTo(new[]
+        {
+            (1, 1, Direction.East),
+            (1, 1, Direction.North)
+        }));
+    }
+
+    [Test]
+    public void GetOutTriesTheCollectedKeysUntilTheDoorOpens()
+    {
+        var crawler = NewCrawlerFor("""
+                +-/-+
+                |k k|
+                | x |
+                +-/-+
+                """);
+        var test = NewExplorer(crawler, 2, 0, 1, 0, 1, 0, 0, 2, 2, 0, 1, 0);
+
+        var found = test.GetOut(20);
+
+        using var all = Assert.EnterMultipleScope();
+
+        Assert.That(found, Is.True);
+        Assert.That(crawler.X, Is.EqualTo(2));
+        Assert.That(crawler.Y, Is.EqualTo(0));
+        Assert.That(test.Bag.Count(), Is.EqualTo(1));
+        Assert.That(test.Bag.First(), Is.TypeOf<Key>());
+        Assert.That(_positions.Last(), Is.EqualTo((2, 0, Direction.North)));
+    }
+    #endregion
 }
